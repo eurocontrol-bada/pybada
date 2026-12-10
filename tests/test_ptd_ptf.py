@@ -44,7 +44,9 @@ def _generate_tables(
 
         # BADA3 pads short aircraft codes with '_' to 6 characters in output filenames
         file_stem = (
-            ac_name.ljust(6, "_") if bada_family == "BADA3" else ac_name
+            aircraft.acName.ljust(6, "_")
+            if bada_family == "BADA3"
+            else aircraft.acName
         )
 
         ptd_dir = root / f"PTD_{bada_family}" / ac_name
@@ -69,7 +71,7 @@ def test_ptd_ptf_generation(bada_family: str, tmp_path: Path) -> None:
 
 
 if __name__ == "__main__":
-    TARGET_FAMILIES = ("BADAH",)  # Switch to ("BADA3", "BADA4", "BADAH") as needed
+    TARGET_FAMILIES = ("BADA4", 'BADAH','BADA3')
 
     for family in TARGET_FAMILIES:
         print(f"=== Generating PTD & PTF for {family} ({BADA_VERSION}) ===")
