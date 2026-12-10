@@ -1,11 +1,11 @@
+import math
 import numbers
+import os
 from decimal import ROUND_HALF_UP, Decimal
 
 import numpy as np
 import pandas as pd
 import xarray as xr
-import math
-import os
 
 
 def _round_scalar(x, dec):
