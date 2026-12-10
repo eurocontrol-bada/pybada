@@ -4,6 +4,8 @@ from decimal import ROUND_HALF_UP, Decimal
 import numpy as np
 import pandas as pd
 import xarray as xr
+import math
+import os
 
 
 def _round_scalar(x, dec):
@@ -207,3 +209,69 @@ def checkArgument(argument, **kwargs):
         return kwargs.get(argument)
     else:
         raise TypeError("Missing " + argument + " argument")
+
+
+def nan_to_zero(nested):
+    """Recursively replace float NaN values with 0 in nested lists (in-place)."""
+    for i, item in enumerate(nested):
+        if isinstance(item, list):
+            nan_to_zero(item)
+        elif isinstance(item, float) and math.isnan(item):
+            nested[i] = 0
+    return nested
+
+
+def format_isa_suffix(delta_temp: float) -> str:
+    """Format ISA temperature deviation suffix for PTD/PTF filenames and headers."""
+    if delta_temp == 0.0:
+        return ""
+    if delta_temp > 0.0:
+        return f"+{int(delta_temp)}"
+    return str(int(delta_temp))
+
+
+def check_configuration_continuity(
+    phase: str, previous_config: str | None, current_config: str
+) -> str:
+    """Ensure aerodynamic configuration transitions remain monotonic per flight phase."""
+    if previous_config is None:
+        return current_config
+
+    if phase == "Descent":
+        if current_config == "CR" and previous_config in ("AP", "LD"):
+            return previous_config
+        if current_config == "AP" and previous_config == "LD":
+            return previous_config
+        return current_config
+
+    if phase == "Climb":
+        if current_config == "TO" and previous_config in ("IC", "CR"):
+            return previous_config
+        if current_config == "IC" and previous_config == "CR":
+            return previous_config
+        return current_config
+
+    return current_config
+
+
+def write_ptd_section(
+    file,
+    title: str,
+    header_lines: list[str],
+    row_fmt: str,
+    columns: list[list],
+    leading_newlines: str = "\n\n",
+) -> None:
+    """Write a single formatted section (header + rows) to a PTD file."""
+    underline = "=" * len(title)
+    file.write(f"{leading_newlines}{title}\n{underline}\n\n")
+    for line in header_lines:
+        file.write(line)
+    for row in zip(*columns):
+        file.write(row_fmt % row)
+
+
+def ensure_output_path(save_to_path: str, filename: str) -> str:
+    """Ensure output directory exists and return a safe joined file path."""
+    os.makedirs(save_to_path, exist_ok=True)
+    return os.path.join(save_to_path, filename)

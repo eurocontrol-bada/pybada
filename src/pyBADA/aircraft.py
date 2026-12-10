@@ -5,13 +5,7 @@ from math import atan, cos, degrees, pow, radians, sqrt, tan
 from pyBADA import atmosphere as atm
 from pyBADA import constants as const
 from pyBADA import conversions as conv
-
-
-def checkArgument(argument, **kwargs):
-    if kwargs.get(argument) is not None:
-        return kwargs.get(argument)
-    else:
-        raise TypeError("Missing " + argument + " argument")
+from pyBADA.utils import checkArgument
 
 
 class Bada:
