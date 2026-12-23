@@ -228,7 +228,7 @@ def apcDescentCasMach(
             theta=theta,
             delta=delta,
             deltaTemp=meteo.deltaTemp,
-            applyLimits=False,
+            applyLimits=True,
             speedSchedule_default=speedSchedule,
         )[0]
     )
@@ -243,6 +243,9 @@ def apcDescentCasMach(
         CAS_current = conv.ms2kt(Vdes1)
 
     for Hp_next in altitudeDescentThresholdList:
+        if Hp_current is None:
+            break
+
         theta, delta, sigma = atm.atmosphereProperties(
             h=conv.ft2m(Hp_next), deltaTemp=meteo.deltaTemp
         )
@@ -253,7 +256,7 @@ def apcDescentCasMach(
                 theta=theta,
                 delta=delta,
                 deltaTemp=meteo.deltaTemp,
-                applyLimits=False,
+                applyLimits=True,
                 speedSchedule_default=speedSchedule,
             )[0]
         )
@@ -283,6 +286,8 @@ def apcDescentCasMach(
                     ["CAS", "Hp", "mass", "config"],
                 )
             )
+            if Hp_current is None or Hp_current > Hp_next:
+                break
             continue
 
         if arrivalProfile.arrivalProfileType in (
@@ -319,6 +324,8 @@ def apcDescentCasMach(
                     ["CAS", "Hp", "mass", "config"],
                 )
             )
+            if Hp_current is None or Hp_current > Hp_next:
+                break
 
             if abs(CAS_current - CAS_final) > 0.3 and Hp_next != final_alt:
                 dec_phase = (
@@ -352,6 +359,8 @@ def apcDescentCasMach(
                         ["CAS", "Hp", "mass", "config"],
                     )
                 )
+                if Hp_current is None:
+                    break
 
         elif speed.accelerationLevelKind == AccelerationLevelKind.BEFORE:
             Hp_final = Hp_next
@@ -381,33 +390,40 @@ def apcDescentCasMach(
                     )
                     temp_traj.append(AC, seg)
                     _, Hp_end = temp_traj.getFinalValue(AC, ["CAS", "Hp"])
+                    if Hp_end is None:
+                        Hp_final = Hp_next
+                        break
                     diff = Hp_next - Hp_end
                     Hp_final += diff
+                Hp_final = min(Hp_current, max(Hp_final, Hp_next))
 
-            seg = trajectorySegments.constantSpeedRating(
-                AC=AC,
-                speedType="CAS",
-                v=CAS_current,
-                Hp_init=Hp_current,
-                Hp_final=Hp_final,
-                Hp_step=pressureAltitude.stepPressureAltitude,
-                m_init=mass_current,
-                wS=meteo.wS,
-                deltaTemp=meteo.deltaTemp,
-                expedite=expedite,
-                speedBrakes=speedBrakes,
-                calculationType=calculationType,
-            )
-            CAS_current, Hp_current, mass_current, config_current = (
-                append_and_extract(
-                    trajectory,
-                    AC,
-                    seg,
-                    calculationType,
-                    final_alt,
-                    ["CAS", "Hp", "mass", "config"],
+            if Hp_final < Hp_current:
+                seg = trajectorySegments.constantSpeedRating(
+                    AC=AC,
+                    speedType="CAS",
+                    v=CAS_current,
+                    Hp_init=Hp_current,
+                    Hp_final=Hp_final,
+                    Hp_step=pressureAltitude.stepPressureAltitude,
+                    m_init=mass_current,
+                    wS=meteo.wS,
+                    deltaTemp=meteo.deltaTemp,
+                    expedite=expedite,
+                    speedBrakes=speedBrakes,
+                    calculationType=calculationType,
                 )
-            )
+                CAS_current, Hp_current, mass_current, config_current = (
+                    append_and_extract(
+                        trajectory,
+                        AC,
+                        seg,
+                        calculationType,
+                        final_alt,
+                        ["CAS", "Hp", "mass", "config"],
+                    )
+                )
+                if Hp_current is None or Hp_current > Hp_final:
+                    break
 
             if abs(CAS_current - CAS_final) > 0.3 and Hp_next != final_alt:
                 seg = trajectorySegments.accDec(
@@ -432,6 +448,8 @@ def apcDescentCasMach(
                         AC, ["CAS", "Hp", "mass", "config"]
                     )
                 )
+                if Hp_current is None:
+                    break
                 if abs(Hp_current - Hp_next) < 1:
                     trajectory.overwriteLastValue(AC, "Hp", Hp_next)
                     Hp_current = Hp_next
