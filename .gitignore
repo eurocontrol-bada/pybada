@@ -1,7 +1,9 @@
 .idea
+.graphifyignore
 __pycache__
 dist/
 docs/build
+docs/ARCHITECTURE.md
 env/
 
 docs/source/auto_examples/
