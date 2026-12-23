@@ -114,7 +114,17 @@ def apcClimbCasMach(
     crossoverAltitude = conv.m2ft(atm.crossOver(Vcl2, Mcl))
     tropopauseAltitude = conv.m2ft(const.h_11)
     specialAltitudes = [crossoverAltitude, tropopauseAltitude]
-    configChangesGPFAltitudes = [400, 2000]
+
+    is_nadp = (
+        departureProfile.departureProfileType
+        != DepartureProfileType.constCASbelow100
+        and isinstance(
+            takeOffProcedure, (TakeOffProcedureNADP1, TakeOffProcedureNADP2)
+        )
+    )
+    
+    configChangesGPFAltitudes = [400, 2000] if (AC.BADAFamily.BADA3 and not is_nadp) else []
+    to_config_ceiling = None
 
     if (
         departureProfile.departureProfileType
@@ -131,12 +141,14 @@ def apcClimbCasMach(
                 else:
                     procedureAltitudeList = []
             case TakeOffProcedureNADP1(NADP1Threshold=threshold):
+                to_config_ceiling = threshold
                 procedureAltitudeList = (
                     [threshold, 10000] if threshold is not None else [10000]
                 )
             case TakeOffProcedureNADP2(
                 NADP2Threshold1=threshold1, NADP2Threshold2=threshold2
             ):
+                to_config_ceiling = threshold1
                 procedureAltitudeList = [
                     t for t in (threshold1, threshold2) if t is not None
                 ] + [10000]
@@ -206,6 +218,16 @@ def apcClimbCasMach(
                 takeOffProcedure,
             )
 
+        seg_config = (
+            "TO"
+            if (
+                AC.BADAFamily.BADA3
+                and to_config_ceiling is not None
+                and Hp_next <= to_config_ceiling
+            )
+            else None
+        )
+
         if Hp_next < crossoverAltitude:
             if speed.accelerationLevelKind == AccelerationLevelKind.AT:
                 seg = trajectorySegments.constantSpeedRating(
@@ -221,6 +243,7 @@ def apcClimbCasMach(
                     reducedPower=reducedPower,
                     speedBrakes=speedBrakes,
                     calculationType=calculationType,
+                    config=seg_config,
                 )
                 CAS_current, Hp_current, massCurrent, config_current = (
                     append_and_extract(
@@ -232,6 +255,8 @@ def apcClimbCasMach(
                         ["CAS", "Hp", "mass", "config"],
                     )
                 )
+                if Hp_current < Hp_next:
+                    break
                 if abs(CAS_current - CAS_final) > 0.3:
                     seg = trajectorySegments.accDec(
                         AC=AC,
@@ -302,6 +327,7 @@ def apcClimbCasMach(
                     reducedPower=reducedPower,
                     speedBrakes=speedBrakes,
                     calculationType=calculationType,
+                    config=seg_config,
                 )
                 CAS_current, Hp_current, massCurrent, config_current = (
                     append_and_extract(
@@ -360,6 +386,7 @@ def apcClimbCasMach(
                     reducedPower=reducedPower,
                     speedBrakes=speedBrakes,
                     calculationType=calculationType,
+                    config=seg_config,
                 )
                 CAS_current, Hp_current, massCurrent, config_current = (
                     append_and_extract(
@@ -371,6 +398,8 @@ def apcClimbCasMach(
                         ["CAS", "Hp", "mass", "config"],
                     )
                 )
+                if Hp_current < Hp_next:
+                    break
                 if abs(CAS_current - CAS_final) > 0.3:
                     seg = trajectorySegments.accDec(
                         AC=AC,
