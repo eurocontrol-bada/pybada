@@ -182,12 +182,18 @@ class FlightEnvelope(BADA3):
     def lowSpeedBuffetLimit(self, h, mass, deltaTemp, nz=1.2):
         """Computes the low-speed buffet limit as a Mach number [-]."""
         p = atm.delta(h, deltaTemp) * const.p_0
+        if not np.isfinite(p) or p <= 0.0 or self.AC.S <= 0.0:
+            return float("nan")
 
         a1 = self.AC.k
         a2 = -self.AC.Clbo
         a3 = (mass * const.g) / (self.AC.S * p * (0.7 / nz))
 
-        roots = np.roots([a1, a2, 0.0, a3])
+        coeffs = [a1, a2, 0.0, a3]
+        if not np.all(np.isfinite(coeffs)):
+            return float("nan")
+
+        roots = np.roots(coeffs)
         real_pos = [
             float(np.real(r))
             for r in roots

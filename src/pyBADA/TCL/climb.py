@@ -122,8 +122,9 @@ def apcClimbCasMach(
             takeOffProcedure, (TakeOffProcedureNADP1, TakeOffProcedureNADP2)
         )
     )
-    
-    configChangesGPFAltitudes = [400, 2000] if (AC.BADAFamily.BADA3 and not is_nadp) else []
+    configChangesGPFAltitudes = (
+        [400, 2000] if (AC.BADAFamily.BADA3 and not is_nadp) else []
+    )
     to_config_ceiling = None
 
     if (
@@ -286,59 +287,69 @@ def apcClimbCasMach(
                     )
 
             elif speed.accelerationLevelKind == AccelerationLevelKind.BEFORE:
-                Hp_final = Hp_current
-                diff = Hp_next - Hp_current
-                for _ in range(_MAX_CONVERGENCE_ITER):
-                    if abs(diff) <= 1:
-                        break
-                    traj = FT()
-                    seg = trajectorySegments.accDec(
+                if abs(CAS_current - CAS_final) > 0.3:
+                    Hp_final = Hp_current
+                    diff = Hp_next - Hp_current
+                    for _ in range(_MAX_CONVERGENCE_ITER):
+                        if abs(diff) <= 1:
+                            break
+                        traj = FT()
+                        seg = trajectorySegments.accDec(
+                            AC=AC,
+                            speedType=SpeedType.CAS,
+                            v_init=CAS_current,
+                            v_final=CAS_final,
+                            speed_step=speed.stepSpeed,
+                            Hp_init=Hp_final,
+                            controlTarget=controlTarget,
+                            phase="Climb",
+                            config=config_current,
+                            m_init=massCurrent,
+                            wS=meteo.wS,
+                            deltaTemp=meteo.deltaTemp,
+                            speedBrakes=speedBrakes,
+                            calculationType=calculationType,
+                            suppressWarnings=True,
+                        )
+                        traj.append(AC, seg)
+                        _, Hp_end = traj.getFinalValue(AC, ["CAS", "Hp"])
+                        if Hp_end is None:
+                            Hp_final = Hp_next
+                            break
+                        diff = Hp_next - Hp_end
+                        Hp_final += diff
+                    Hp_final = max(Hp_current, min(Hp_final, Hp_next))
+                else:
+                    Hp_final = Hp_next
+
+                if Hp_final > Hp_current:
+                    seg = trajectorySegments.constantSpeedRating(
                         AC=AC,
                         speedType=SpeedType.CAS,
-                        v_init=CAS_current,
-                        v_final=CAS_final,
-                        speed_step=speed.stepSpeed,
-                        Hp_init=Hp_final,
-                        controlTarget=controlTarget,
-                        phase="Climb",
-                        config=config_current,
+                        v=CAS_current,
+                        Hp_init=Hp_current,
+                        Hp_final=Hp_final,
+                        Hp_step=stepPressureAltitude,
                         m_init=massCurrent,
                         wS=meteo.wS,
                         deltaTemp=meteo.deltaTemp,
+                        reducedPower=reducedPower,
                         speedBrakes=speedBrakes,
                         calculationType=calculationType,
-                        suppressWarnings=True,
+                        config=seg_config,
                     )
-                    traj.append(AC, seg)
-                    _, Hp_end = traj.getFinalValue(AC, ["CAS", "Hp"])
-                    diff = Hp_next - Hp_end
-                    Hp_final += diff
-
-                seg = trajectorySegments.constantSpeedRating(
-                    AC=AC,
-                    speedType=SpeedType.CAS,
-                    v=CAS_current,
-                    Hp_init=Hp_current,
-                    Hp_final=Hp_final,
-                    Hp_step=stepPressureAltitude,
-                    m_init=massCurrent,
-                    wS=meteo.wS,
-                    deltaTemp=meteo.deltaTemp,
-                    reducedPower=reducedPower,
-                    speedBrakes=speedBrakes,
-                    calculationType=calculationType,
-                    config=seg_config,
-                )
-                CAS_current, Hp_current, massCurrent, config_current = (
-                    append_and_extract(
-                        trajectory,
-                        AC,
-                        seg,
-                        calculationType,
-                        final_alt,
-                        ["CAS", "Hp", "mass", "config"],
+                    CAS_current, Hp_current, massCurrent, config_current = (
+                        append_and_extract(
+                            trajectory,
+                            AC,
+                            seg,
+                            calculationType,
+                            final_alt,
+                            ["CAS", "Hp", "mass", "config"],
+                        )
                     )
-                )
+                    if Hp_current < Hp_final:
+                        break
 
                 if abs(CAS_current - CAS_final) > 0.3:
                     seg = trajectorySegments.accDec(
