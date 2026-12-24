@@ -16,15 +16,14 @@ from pyBADA import utils
 def _unit_converter(factor):
     """
     Returns a function that multiplies its input by `factor`,
-    vectorized through utils._extract / utils._wrap.
+    with a scalar fast-path and vectorization through utils._extract / utils._wrap.
     """
 
     def converter(val):
-        # pull out the raw array
+        if type(val) in (float, int):
+            return val * factor
         arr = utils._extract(val)
-        # do the multiplication
         core = arr * factor
-        # pass both the result and the original to _wrap
         return utils._wrap(core, original=val)
 
     return converter
@@ -62,7 +61,6 @@ def date2posix(val):
     :type val: str or datetime or array-like or pandas Series/DataFrame or xarray.DataArray
     :returns: POSIX timestamp(s) in seconds, matching input type.
     """
-    # xarray DataArray of datetime64
     if isinstance(val, xr.DataArray):
         out = val.astype("datetime64[s]").astype(int)
         out.attrs.update(units="s", long_name="POSIX timestamp")
@@ -79,11 +77,8 @@ def date2posix(val):
         dt = datetime.strptime(val, "%Y-%m-%d %H:%M:%S")
         return mktime(dt.timetuple())
 
-    try:
-        if isinstance(val, datetime):
-            return mktime(val.timetuple())
-    except NameError:
-        pass
+    if isinstance(val, datetime):
+        return mktime(val.timetuple())
 
     arr = np.asarray(val)
     try:
@@ -98,8 +93,7 @@ def date2posix(val):
                 result.append(mktime(dt.timetuple()))
             else:
                 result.append(mktime(v.timetuple()))
-        out = np.array(result)
-        return out.reshape(arr.shape)
+        return np.array(result).reshape(arr.shape)
 
 
 def unix2date(val):
@@ -122,10 +116,10 @@ def unix2date(val):
 
     arr = np.asarray(val, dtype=float)
     flat = arr.ravel()
-    result = []
-    for v in flat:
-        dt = datetime.fromtimestamp(int(v))
-        result.append(dt.strftime("%Y-%m-%d %H:%M:%S"))
+    result = [
+        datetime.fromtimestamp(int(v)).strftime("%Y-%m-%d %H:%M:%S")
+        for v in flat
+    ]
     res_arr = np.array(result)
     if res_arr.ndim == 0:
         return res_arr.item()

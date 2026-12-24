@@ -1,0 +1,326 @@
+{
+  "pyproject.toml": {
+    "mtime": 1796896506.5477881,
+    "seen": 1797865923.9224024,
+    "ast_hash": "a4a95a92bc5c41c5ec4e2422c0c06c38",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/TCL/__init__.py": {
+    "mtime": 1796917158.2860458,
+    "seen": 1797865923.9224024,
+    "ast_hash": "c5171440dbb108f9951844c106fe3d1d",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/TCL/_common.py": {
+    "mtime": 1796917158.2860458,
+    "seen": 1797865923.9224024,
+    "ast_hash": "7db8345012dc40c9a8b19d52758fcaa9",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/TCL/climb.py": {
+    "mtime": 1796917158.2823124,
+    "seen": 1797865923.9224024,
+    "ast_hash": "ad06385ceeae60a77d3b8156b477874a",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/TCL/descent.py": {
+    "mtime": 1796917158.2885668,
+    "seen": 1797865923.9224024,
+    "ast_hash": "3d615717092d85ede38bc82174f231ec",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/TCL/envelope.py": {
+    "mtime": 1796917158.2860458,
+    "seen": 1797865923.9224024,
+    "ast_hash": "ccebc31688ceecb37387824410b14078",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/TCL/level.py": {
+    "mtime": 1796917158.2803013,
+    "seen": 1797865923.9224024,
+    "ast_hash": "8b207a8458f7a2b12750e98d7adbcfe0",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/__init__.py": {
+    "mtime": 1796896506.6238093,
+    "seen": 1797865923.9224024,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/aircraft.py": {
+    "mtime": 1796897288.0495746,
+    "seen": 1797865923.9224024,
+    "ast_hash": "bbd9aa16f6522699f9a2aa0ce687396d",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/atmosphere.py": {
+    "mtime": 1796905939.0933397,
+    "seen": 1797865923.9224024,
+    "ast_hash": "04d4803b5494bb5f230b449fb10b7095",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada3/__init__.py": {
+    "mtime": 1796904834.9907355,
+    "seen": 1797865923.9224024,
+    "ast_hash": "0211a64534f280cf21dfc5bbee86dcac",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada3/aircraft.py": {
+    "mtime": 1796904834.9912412,
+    "seen": 1797865923.9224024,
+    "ast_hash": "96bee6b932d31bb74ef42729985a53a1",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada3/arpm.py": {
+    "mtime": 1796904834.9912412,
+    "seen": 1797865923.9224024,
+    "ast_hash": "b7939ffb1c656ef4247f5f1a67efb4b2",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada3/envelope.py": {
+    "mtime": 1796904834.992393,
+    "seen": 1797865923.9224024,
+    "ast_hash": "7c48d9ccab6bd1a4d4bfcf931d05a6fd",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada3/model.py": {
+    "mtime": 1796904834.992393,
+    "seen": 1797865923.9224024,
+    "ast_hash": "10b66dc9162e3ec9baee10ebb28c55c9",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada3/parser.py": {
+    "mtime": 1796904834.9964101,
+    "seen": 1797865923.9224024,
+    "ast_hash": "f8f4ad0e3f32b18fc275a46360519d21",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada3/ptd.py": {
+    "mtime": 1796904834.992393,
+    "seen": 1797865923.9224024,
+    "ast_hash": "862cc75ec269c6e9ea9be11c33ba48d2",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada3/ptf.py": {
+    "mtime": 1796904834.9934392,
+    "seen": 1797865923.9224024,
+    "ast_hash": "813abd26ddf3a1d2e48eff6dadbe01c6",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada4/__init__.py": {
+    "mtime": 1796900645.0139973,
+    "seen": 1797865923.9224024,
+    "ast_hash": "4af6eceaf8534897c790581c0d63efac",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada4/aircraft.py": {
+    "mtime": 1796900645.0139973,
+    "seen": 1797865923.9224024,
+    "ast_hash": "ad43ff34d27ee0421a15fad1540d2603",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada4/arpm.py": {
+    "mtime": 1796900645.0139973,
+    "seen": 1797865923.9224024,
+    "ast_hash": "9ce452e26c5c27c4324dbe51512361b5",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada4/envelope.py": {
+    "mtime": 1796900645.0160098,
+    "seen": 1797865923.9224024,
+    "ast_hash": "b235e3491135008faf1017eb7921afe7",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada4/model.py": {
+    "mtime": 1796900645.0180228,
+    "seen": 1797865923.9224024,
+    "ast_hash": "52b31696fd14a917c1f9bb36937cf6fe",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada4/optimization.py": {
+    "mtime": 1796900645.0160098,
+    "seen": 1797865923.9224024,
+    "ast_hash": "41df24d19762466f5cfab5765dfe27cc",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada4/parser.py": {
+    "mtime": 1796900645.0180228,
+    "seen": 1797865923.9224024,
+    "ast_hash": "4bb94a9140c4b1eb93789ebe8998a6b0",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada4/ptd.py": {
+    "mtime": 1796900645.0160098,
+    "seen": 1797865923.9224024,
+    "ast_hash": "da151b4739a5c367cd827a4956823426",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/bada4/ptf.py": {
+    "mtime": 1796900645.0160098,
+    "seen": 1797865923.9224024,
+    "ast_hash": "737607f9bfc221911bc1db9f8554a092",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/badaAircraft.py": {
+    "mtime": 1796896506.6238093,
+    "seen": 1797865923.9224024,
+    "ast_hash": "c50b6dcea7372c209c4d51a8bf04509e",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/badaH/__init__.py": {
+    "mtime": 1796898214.6228826,
+    "seen": 1797865923.9224024,
+    "ast_hash": "4150fe5488a5ed4c9de6709251c58540",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/badaH/aircraft.py": {
+    "mtime": 1796898214.6228826,
+    "seen": 1797865923.9224024,
+    "ast_hash": "7124250165bbbbc9b35c6258a4737b47",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/badaH/arpm.py": {
+    "mtime": 1796898214.6228826,
+    "seen": 1797865923.9224024,
+    "ast_hash": "c93371d18238381089054b6a4b91182e",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/badaH/envelope.py": {
+    "mtime": 1796898214.6228826,
+    "seen": 1797865923.9224024,
+    "ast_hash": "2f9ded83c0d2caf13a9d7c5c0446eccf",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/badaH/model.py": {
+    "mtime": 1796898214.6228826,
+    "seen": 1797865923.9224024,
+    "ast_hash": "3faeaa26e8fdab26048434ec46940a39",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/badaH/optimization.py": {
+    "mtime": 1796898214.6228826,
+    "seen": 1797865923.9224024,
+    "ast_hash": "08dc435f0701b2ca04c8629a75a2413a",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/badaH/parser.py": {
+    "mtime": 1796898214.6228826,
+    "seen": 1797865923.9224024,
+    "ast_hash": "7bf4d6f575c484f068fbec6265c98f8c",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/badaH/ptd.py": {
+    "mtime": 1796898214.6228826,
+    "seen": 1797865923.9224024,
+    "ast_hash": "3e0ac0e2f08793fa19c21a7e38b3ea52",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/badaH/ptf.py": {
+    "mtime": 1796898214.6228826,
+    "seen": 1797865923.9224024,
+    "ast_hash": "ef880b1789e9f2be40ede43173979b0c",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/configuration.py": {
+    "mtime": 1796896506.6345594,
+    "seen": 1797865923.9224024,
+    "ast_hash": "20940c1136ebf5a48dd4ba47edec35e0",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/constants.py": {
+    "mtime": 1796896506.6345594,
+    "seen": 1797865923.9224024,
+    "ast_hash": "2b3dddae3411df2f2a1ab1c35126f27b",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/conversions.py": {
+    "mtime": 1796905939.0873518,
+    "seen": 1797865923.9224024,
+    "ast_hash": "77c100f464006bf33a39b2fa0b18216a",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/flightTrajectory.py": {
+    "mtime": 1796906563.6230085,
+    "seen": 1797865923.9224024,
+    "ast_hash": "5d286b18abe23c5c82793d9585b87247",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/geodesic.py": {
+    "mtime": 1796905939.0873518,
+    "seen": 1797865923.9224024,
+    "ast_hash": "74f7a8b7521f0d826650904268ab45f2",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/magnetic.py": {
+    "mtime": 1796905939.0873518,
+    "seen": 1797865923.9224024,
+    "ast_hash": "6be321ed1258701fdda97941626ccd17",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/myTypes.py": {
+    "mtime": 1796896506.6385713,
+    "seen": 1797865923.9224024,
+    "ast_hash": "05045158ec5fed13490a72ec9bc38062",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/trajectoryPrediction.py": {
+    "mtime": 1796916535.1856306,
+    "seen": 1797865923.9224024,
+    "ast_hash": "95c495094fcb9bf528c3f0f8338ac81b",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/trajectorySegments/__init__.py": {
+    "mtime": 1796914858.6600826,
+    "seen": 1797865923.9224024,
+    "ast_hash": "09bdff75bba6bc57b58313312d9a40c8",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/trajectorySegments/_common.py": {
+    "mtime": 1796914858.6641035,
+    "seen": 1797865923.9224024,
+    "ast_hash": "9e84ad90af5a0c30b5eb8a1a8f31bb89",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/trajectorySegments/acc_dec.py": {
+    "mtime": 1796914858.662093,
+    "seen": 1797865923.9224024,
+    "ast_hash": "bd732745858945ec1bb372cfae08cedb",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/trajectorySegments/level.py": {
+    "mtime": 1796914858.662093,
+    "seen": 1797865923.9224024,
+    "ast_hash": "b84189fb05b89983cf9d5f836e52e912",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/trajectorySegments/rating.py": {
+    "mtime": 1796914858.662093,
+    "seen": 1797865923.9224024,
+    "ast_hash": "60bc7bf5ab29d2e9069b0b4922667834",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/trajectorySegments/rocd.py": {
+    "mtime": 1796914858.662093,
+    "seen": 1797865923.9224024,
+    "ast_hash": "0d87028c105c4f067fbdfb36c87b1333",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/trajectorySegments/slope.py": {
+    "mtime": 1796914858.6600826,
+    "seen": 1797865923.9224024,
+    "ast_hash": "c42ab0c2d4c0dc5627aa150a2ef1c3fc",
+    "semantic_hash": ""
+  },
+  "src/pyBADA/utils.py": {
+    "mtime": 1796904834.9934392,
+    "seen": 1797865923.9224024,
+    "ast_hash": "45b270919935bd4cd42159d0dd40e02d",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796896506.4586687,
+    "seen": 1797865923.9224024,
+    "ast_hash": "7bbaa20112d72626ccbc3ee4387b90ce",
+    "semantic_hash": ""
+  }
+}

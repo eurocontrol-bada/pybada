@@ -4,6 +4,7 @@ Required Slope & Destination Point Applying Slope For Distance and Bearing
 1. Computes the required climb/descent slope and horizontal distance between two WGS84 waypoints.
 2. Computes the destination waypoint (lat, lon, alt) from an initial waypoint, given a slope,
    horizontal distance and bearing.
+
 Uses three different geodesic algorithms: Vincenty, Haversine, and Rhumb-Line.
 """
 
