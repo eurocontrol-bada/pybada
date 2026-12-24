@@ -38,13 +38,13 @@ dev = [
   "folium==0.20.0",
   "pytest==9.1.1",
   "build>=1.5.0",
-  "twine==6.2.0",
+  "twine>=7.0.0",
   "readthedocs-sphinx-search>=0.3.2",
   "ruff==0.15.21",
-  ]
+]
 
 [tool.uv]
-override-dependencies = ["sphinx>=8.2.3,<9.0.0"]
+override-dependencies = ["sphinx>=9.1.0"]
 
 [project.urls]
 "Homepage" = "https://github.com/eurocontrol-bada/pybada"
