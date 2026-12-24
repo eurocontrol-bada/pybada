@@ -44,7 +44,8 @@ dev = [
 ]
 
 [tool.uv]
-override-dependencies = ["sphinx>=9.1.0"]
+override-dependencies = ["sphinx>=9.1.0", "docutils>=0.23.1"]
+constraint-dependencies = ["pillow>=13.0.0"]
 
 [project.urls]
 "Homepage" = "https://github.com/eurocontrol-bada/pybada"
