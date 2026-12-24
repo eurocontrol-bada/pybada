@@ -128,9 +128,7 @@ class Parser:
 
                 delta_cd_node = LGDN.find("DPM").find("DeltaCD")
                 DeltaCD = (
-                    0.0
-                    if delta_cd_node is None
-                    else float(delta_cd_node.text)
+                    0.0 if delta_cd_node is None else float(delta_cd_node.text)
                 )
                 Vstall[HLid]["LGDN"] = float(LGDN.find("BLM").find("VS").text)
             else:
@@ -660,23 +658,46 @@ class Parser:
         AngBank = root.find("AngBank")
         nom_civ = AngBank.find("Nom").find("Civ")
         max_civ = AngBank.find("Max").find("Civ")
-        _add("ang_bank_nom", nom_civ.find("ToLd").text, phase=["to", "ld"], flight=["civ"])
+        _add(
+            "ang_bank_nom",
+            nom_civ.find("ToLd").text,
+            phase=["to", "ld"],
+            flight=["civ"],
+        )
         _add(
             "ang_bank_nom",
             nom_civ.find("Others").text,
             phase=["ic", "cl", "cr", "des", "hold", "app"],
             flight=["civ"],
         )
-        _add("ang_bank_nom", AngBank.find("Nom").find("Mil").text, flight=["mil"])
-        _add("ang_bank_max", max_civ.find("ToLd").text, phase=["to", "ld"], flight=["civ"])
-        _add("ang_bank_max", max_civ.find("Hold").text, phase=["hold"], flight=["civ"])
+        _add(
+            "ang_bank_nom",
+            AngBank.find("Nom").find("Mil").text,
+            flight=["mil"],
+        )
+        _add(
+            "ang_bank_max",
+            max_civ.find("ToLd").text,
+            phase=["to", "ld"],
+            flight=["civ"],
+        )
+        _add(
+            "ang_bank_max",
+            max_civ.find("Hold").text,
+            phase=["hold"],
+            flight=["civ"],
+        )
         _add(
             "ang_bank_max",
             max_civ.find("Others").text,
             phase=["ic", "cl", "cr", "des", "app"],
             flight=["civ"],
         )
-        _add("ang_bank_max", AngBank.find("Max").find("Mil").text, flight=["mil"])
+        _add(
+            "ang_bank_max",
+            AngBank.find("Max").find("Mil").text,
+            flight=["mil"],
+        )
 
         for param_name, tag in (
             ("C_des_exp", "CDesExp"),
@@ -691,7 +712,9 @@ class Parser:
             key = phase_node.find("Phase").text
             if key in _HMAX_PHASE_MAP:
                 param_name, phase_list = _HMAX_PHASE_MAP[key]
-                _add(param_name, phase_node.find("Hmax").text, phase=phase_list)
+                _add(
+                    param_name, phase_node.find("Hmax").text, phase=phase_list
+                )
 
         for vdphase in root.find("VdList").findall("VdPhase"):
             Phase = vdphase.find("Phase")

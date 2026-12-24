@@ -412,7 +412,9 @@ class Optimization(BADA4):
             interp2 = np.interp(
                 var_2, x2, [v3_list[r1 * cols + c0], v3_list[r1 * cols + c1]]
             )
-            return np.interp(var_1, [v1_list[r0], v1_list[r1]], [interp1, interp2])
+            return np.interp(
+                var_1, [v1_list[r0], v1_list[r1]], [interp1, interp2]
+            )
 
         if table["type"] == "1D":
             v1_list, v2_list = table["var_1"], table["var_2"]

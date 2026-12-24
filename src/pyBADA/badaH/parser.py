@@ -66,8 +66,7 @@ class Parser:
             rating_node = TPM.find(rating)
             Pmax_[rating] = float(rating_node.find("Pmax").text)
             cpa[rating] = [
-                float(i.text)
-                for i in rating_node.find("CPav").findall("cpa")
+                float(i.text) for i in rating_node.find("CPav").findall("cpa")
             ]
 
         # Parse Aircraft Limitation Model (ALM)

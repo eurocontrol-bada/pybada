@@ -41,9 +41,7 @@ def _resolve_rating(AC, phase: str, v: float, init_rating: str | None) -> str:
             return "UNKNOWN"
         return "LIDL"
 
-    raise Exception(
-        "Phase definition is wrong! It should be Climb or Descent"
-    )
+    raise Exception("Phase definition is wrong! It should be Climb or Descent")
 
 
 def _eval_rating_propulsion(
@@ -293,7 +291,8 @@ def constantSpeedRating(
     mass_const = calculationType == "POINT"
     soc_init = kwargs.get("SOC_init", 100) if AC.BADAFamily.BADAE else None
     hp_step = kwargs.get(
-        "Hp_step", 500 if (AC.BADAFamily.BADAH or AC.BADAFamily.BADAE) else 1000
+        "Hp_step",
+        500 if (AC.BADAFamily.BADAH or AC.BADAFamily.BADAE) else 1000,
     )
     rocd_min = default_rocd_min(AC, kwargs)
     m_iter = kwargs.get("m_iter", 5)
@@ -308,9 +307,7 @@ def constantSpeedRating(
 
     turn_str = "_turn" if state.turn_flight else ""
     const_hdg_str = "_const_Heading" if state.constant_heading else ""
-    comment = (
-        f"{phase}{turn_str}_const_{speedType}_{rating}{const_hdg_str}"
-    )
+    comment = f"{phase}{turn_str}_const_{speedType}_{rating}{const_hdg_str}"
     if state.has_gps:
         comment = f"{comment}_{state.heading_to_fly}_Heading"
     if expedite:
@@ -516,9 +513,7 @@ def constantSpeedRating_time(
 
     turn_str = "_turn" if state.turn_flight else ""
     const_hdg_str = "_const_Heading" if state.constant_heading else ""
-    comment = (
-        f"{phase}{turn_str}_const_{speedType}_{rating}{const_hdg_str}"
-    )
+    comment = f"{phase}{turn_str}_const_{speedType}_{rating}{const_hdg_str}"
     if state.has_gps:
         comment = f"{comment}_{state.heading_to_fly}_Heading"
     if expedite:

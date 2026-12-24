@@ -289,7 +289,8 @@ class ARPM(BADA4):
                 [
                     min(Vdes1, conv.kt2ms(220)),
                     *(
-                        self.AC.CVmin * VstallDES + conv.kt2ms(self.AC.V_des[k])
+                        self.AC.CVmin * VstallDES
+                        + conv.kt2ms(self.AC.V_des[k])
                         for k in (4, 3, 2, 1)
                     ),
                 ]
@@ -311,7 +312,8 @@ class ARPM(BADA4):
                 [
                     Vdes1,
                     *(
-                        self.AC.CVmin * VstallDES + conv.kt2ms(self.AC.V_des[k])
+                        self.AC.CVmin * VstallDES
+                        + conv.kt2ms(self.AC.V_des[k])
                         for k in (7, 6, 5)
                     ),
                 ]

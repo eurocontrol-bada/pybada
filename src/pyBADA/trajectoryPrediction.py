@@ -7,7 +7,9 @@ from math import exp
 from pyBADA import atmosphere as atm
 
 
-def _cruise_fuel_flow_from_atm(AC, altitude, M, deltaTemp, theta, delta, sigma, tas):
+def _cruise_fuel_flow_from_atm(
+    AC, altitude, M, deltaTemp, theta, delta, sigma, tas
+):
     """Internal helper to compute cruise fuel flow [kg/s] from precomputed atmosphere."""
     config = "CR"
     mass = AC.MREF
@@ -30,9 +32,7 @@ def _cruise_fuel_flow_from_atm(AC, altitude, M, deltaTemp, theta, delta, sigma, 
         CD = AC.CD(M=M, CL=CL, HLid=HLid, LG=LG)
         Drag = AC.D(M=M, delta=delta, CD=CD)
         CT = AC.CT(Thrust=Drag, delta=delta)
-        return AC.ff(
-            CT=CT, delta=delta, theta=theta, M=M, deltaTemp=deltaTemp
-        )
+        return AC.ff(CT=CT, delta=delta, theta=theta, M=M, deltaTemp=deltaTemp)
 
     if AC.BADAFamily.BADAH:
         Preq = AC.Preq(sigma=sigma, tas=tas, mass=mass, phi=0)

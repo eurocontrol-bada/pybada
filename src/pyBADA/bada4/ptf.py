@@ -439,12 +439,9 @@ class PTF(BADA4):
                     CL = self.CL(M=M, delta=delta, mass=mass, nz=1.0)
                     CD = self.CD(M=M, CL=CL, HLid=HLid, LG=LG)
                     Drag = self.D(M=M, delta=delta, CD=CD)
-                    Thrust = (
-                        (ROCD_gamma * mass * const.g)
-                        * temp_const
-                        / (ESF * tas)
-                        + Drag
-                    )
+                    Thrust = (ROCD_gamma * mass * const.g) * temp_const / (
+                        ESF * tas
+                    ) + Drag
                     CT = self.CT(Thrust=Thrust, delta=delta)
                     if idx == 1:
                         ff_gamma_nominal = (

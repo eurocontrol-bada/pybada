@@ -511,9 +511,7 @@ class Turn:
             elif directionOfTurn == "LEFT":
                 bearing_final = (bearingInit - arcLength) % 360
             else:
-                raise ValueError(
-                    f"Unknown directionOfTurn: {directionOfTurn}"
-                )
+                raise ValueError(f"Unknown directionOfTurn: {directionOfTurn}")
             return (LAT_init, LON_init, bearing_final)
 
         bankAngle = Bada.bankAngle(rateOfTurn=rateOfTurn, v=TAS)

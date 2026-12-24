@@ -71,7 +71,7 @@ def test_ptd_ptf_generation(bada_family: str, tmp_path: Path) -> None:
 
 
 if __name__ == "__main__":
-    TARGET_FAMILIES = ("BADA4", 'BADAH','BADA3')
+    TARGET_FAMILIES = ("BADA4", "BADAH", "BADA3")
 
     for family in TARGET_FAMILIES:
         print(f"=== Generating PTD & PTF for {family} ({BADA_VERSION}) ===")

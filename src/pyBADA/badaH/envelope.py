@@ -104,9 +104,7 @@ class FlightEnvelope(BADAH):
             h=h, deltaTemp=deltaTemp
         )
         Pav = self.Pav(rating=rating, theta=theta, delta=delta)
-        tempConst = (theta * const.temp_0 - deltaTemp) / (
-            theta * const.temp_0
-        )
+        tempConst = (theta * const.temp_0 - deltaTemp) / (theta * const.temp_0)
 
         VminCertified = 5.0  # margin to avoid starting at 0 speed
         VmaxCertified = self.VMax()

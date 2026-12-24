@@ -202,8 +202,7 @@ class Optimization(BADAH):
 
                 startIdx = pos + 1
                 var_2 = [
-                    float(i)
-                    for i in lines[startIdx].split("|")[1].split()
+                    float(i) for i in lines[startIdx].split("|")[1].split()
                 ]
 
                 for j in range(

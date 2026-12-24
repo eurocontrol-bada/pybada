@@ -56,7 +56,11 @@ def resolve_turn_and_heading(
     turn_flight = not (rate_of_turn == 0.0 and bank_angle == 0.0)
 
     mag_decl = 0.0
-    if magnetic_declination_grid is not None and lat is not None and lon is not None:
+    if (
+        magnetic_declination_grid is not None
+        and lat is not None
+        and lon is not None
+    ):
         mag_decl = float(
             magnetic_declination_grid.getMagneticDeclination(
                 LAT_target=lat, LON_target=lon
@@ -70,7 +74,11 @@ def resolve_turn_and_heading(
     heading_to_fly = None
     has_gps = False
 
-    if lat is not None and lon is not None and (mag_hdg is not None or true_hdg is not None):
+    if (
+        lat is not None
+        and lon is not None
+        and (mag_hdg is not None or true_hdg is not None)
+    ):
         has_gps = True
         if true_hdg is not None and mag_hdg is None:
             heading_to_fly = "TRUE"
@@ -159,16 +167,14 @@ def propagate_geodesic(
             else:
                 mag_next = true_next
         else:
-            lat_next, lon_next, true_next = (
-                turn.destinationPoint_finalBearing(
-                    LAT_init=prev_lat,
-                    LON_init=prev_lon,
-                    bearingInit=prev_true_hdg,
-                    TAS=tas_ms,
-                    rateOfTurn=state.rate_of_turn,
-                    timeOfTurn=step_time_s,
-                    directionOfTurn=state.direction_of_turn,
-                )
+            lat_next, lon_next, true_next = turn.destinationPoint_finalBearing(
+                LAT_init=prev_lat,
+                LON_init=prev_lon,
+                bearingInit=prev_true_hdg,
+                TAS=tas_ms,
+                rateOfTurn=state.rate_of_turn,
+                timeOfTurn=step_time_s,
+                directionOfTurn=state.direction_of_turn,
             )
             if magnetic_declination_grid is not None:
                 mag_next = (
@@ -200,16 +206,14 @@ def propagate_geodesic(
                 else:
                     true_next = mag_next
         else:
-            lat_next, lon_next, true_next = (
-                turn.destinationPoint_finalBearing(
-                    LAT_init=prev_lat,
-                    LON_init=prev_lon,
-                    bearingInit=prev_true_hdg,
-                    TAS=tas_ms,
-                    rateOfTurn=state.rate_of_turn,
-                    timeOfTurn=step_time_s,
-                    directionOfTurn=state.direction_of_turn,
-                )
+            lat_next, lon_next, true_next = turn.destinationPoint_finalBearing(
+                LAT_init=prev_lat,
+                LON_init=prev_lon,
+                bearingInit=prev_true_hdg,
+                TAS=tas_ms,
+                rateOfTurn=state.rate_of_turn,
+                timeOfTurn=step_time_s,
+                directionOfTurn=state.direction_of_turn,
             )
             if magnetic_declination_grid is not None:
                 mag_next = (
@@ -321,7 +325,10 @@ def get_speed_bounds(
 
 
 def is_within_speed_envelope(
-    hp_ft: float, cas_ms: float, min_speed: float | None, max_speed: float | None
+    hp_ft: float,
+    cas_ms: float,
+    min_speed: float | None,
+    max_speed: float | None,
 ) -> bool:
     """Check speed envelope bounds, emitting warnings and returning False on breach."""
     if min_speed is None or max_speed is None:

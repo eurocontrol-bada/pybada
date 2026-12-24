@@ -301,9 +301,7 @@ def _eval_target_rocd_step(
                 * 60.0
             )
         else:
-            fuel_i = AC.ff(
-                v=tas_i, h=h_m, T=thr_i, config=cfg, adapted=True
-            )
+            fuel_i = AC.ff(v=tas_i, h=h_m, T=thr_i, config=cfg, adapted=True)
             rocd_i = rocd_target_fpm
 
         info.update(rocd_i=rocd_i, fuel_i=fuel_i, thr_i=thr_i, drag=drag)
@@ -496,7 +494,8 @@ def constantSpeedROCD(
     mass_const = calculationType == "POINT"
     soc_init = kwargs.get("SOC_init", 100) if AC.BADAFamily.BADAE else None
     hp_step = kwargs.get(
-        "Hp_step", 500 if (AC.BADAFamily.BADAH or AC.BADAFamily.BADAE) else 1000
+        "Hp_step",
+        500 if (AC.BADAFamily.BADAH or AC.BADAFamily.BADAE) else 1000,
     )
     rocd_min = default_rocd_min(AC, kwargs)
     m_iter = kwargs.get("m_iter", 5)

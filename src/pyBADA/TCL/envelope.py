@@ -72,9 +72,7 @@ def apcFlightEnvelope(
         )
     )
 
-    crossoverAltitude = conv.m2ft(
-        atm.crossOver(cas=conv.kt2ms(VMO), Mach=MMO)
-    )
+    crossoverAltitude = conv.m2ft(atm.crossOver(cas=conv.kt2ms(VMO), Mach=MMO))
     tropopauseAltitude = conv.m2ft(const.h_11)
 
     operationalFlightEnvelope = []
@@ -119,7 +117,9 @@ def apcFlightEnvelope(
                 rating="MCRZ",
                 config="CR",
             )
-            vmax_tl = conv.ms2kt(vmax_tl_ms) if vmax_tl_ms is not None else None
+            vmax_tl = (
+                conv.ms2kt(vmax_tl_ms) if vmax_tl_ms is not None else None
+            )
 
             if Hp < crossoverAltitude:
                 vmax_cert, spd_type = AC.VMO, "CAS"
@@ -250,9 +250,7 @@ def hpcFlightEnvelope(
         delta=delta_top,
         sigma=sigma_top,
     )
-    crossoverAltitude = conv.m2ft(
-        atm.crossOver(cas=conv.kt2ms(VMO), Mach=MMO)
-    )
+    crossoverAltitude = conv.m2ft(atm.crossOver(cas=conv.kt2ms(VMO), Mach=MMO))
     tropopauseAltitude = conv.m2ft(const.h_11)
 
     operationalFlightEnvelope = []
@@ -295,10 +293,7 @@ def hpcFlightEnvelope(
         vmin_cert_t = _speed_triple(0, "CAS", theta, delta, sigma)
         vmax_cert_t = _speed_triple(vmax_cert, spd_type, theta, delta, sigma)
 
-        if (
-            AC.BADAFamilyName == "BADAH"
-            and vmin_cert_t[0] > vmax_cert_t[0]
-        ):
+        if AC.BADAFamilyName == "BADAH" and vmin_cert_t[0] > vmax_cert_t[0]:
             break
 
         if (

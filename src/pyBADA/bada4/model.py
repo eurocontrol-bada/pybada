@@ -66,10 +66,7 @@ class BADA4(Airplane, Bada):
         :rtype: float
         """
         bf = self.AC.bf
-        return (
-            bf[0]
-            + M * (bf[1] + M * (bf[2] + M * (bf[3] + M * bf[4])))
-        )
+        return bf[0] + M * (bf[1] + M * (bf[2] + M * (bf[3] + M * bf[4])))
 
     def CLder(self, M):
         """Computes the derivative of the lift coefficient polynomial for M.
@@ -429,10 +426,7 @@ class BADA4(Airplane, Bada):
             ) / sqrt_theta
             CT += ti[21] / M + ti[22] * delta / M + ti[23] * (M**3)
             CT += (
-                ti[24] * M
-                + ti[25] * (M * M)
-                + ti[26]
-                + ti[27] * M / delta
+                ti[24] * M + ti[25] * (M * M) + ti[26] + ti[27] * M / delta
             ) / theta
             CT += (
                 ti[28] * M / (delta * theta * theta)
@@ -464,9 +458,7 @@ class BADA4(Airplane, Bada):
                 thetaT = theta * (1 + (M * M) * (const.Agamma - 1.0) / 2.0)
                 c_rating = self.AC.c[rating]
                 deltaT = _eval_poly2d(c_rating, thetaT, M, 5, 5)
-                deltaT += delta * _eval_poly2d(
-                    c_rating[25:], delta, M, 4, 5
-                )
+                deltaT += delta * _eval_poly2d(c_rating[25:], delta, M, 4, 5)
 
             return _eval_poly2d(self.AC.a, deltaT, M, 6, 6)
 
@@ -637,9 +629,9 @@ class BADA4(Airplane, Bada):
             else:
                 cd_low = self.CDClean(M=self.AC.M_max - 0.01, CL=CL)
                 cd_high = self.CDClean(M=self.AC.M_max, CL=CL)
-                CD = cd_low + pow(
-                    (M - (self.AC.M_max - 0.01)) / 0.01, 1.5
-                ) * (cd_high - cd_low)
+                CD = cd_low + pow((M - (self.AC.M_max - 0.01)) / 0.01, 1.5) * (
+                    cd_high - cd_low
+                )
         else:
             CD = self._cd_for_config(HLid, LG, CL, M)
 
@@ -654,7 +646,9 @@ class BADA4(Airplane, Bada):
             HLid_final = utils.checkArgument("HLid_final", **kwargs)
             CD_init = self._cd_for_config(HLid_init, LG, CL, M)
             CD_final = self._cd_for_config(HLid_final, LG, CL, M)
-            CD = float(np.interp(HLid, [HLid_init, HLid_final], [CD_init, CD_final]))
+            CD = float(
+                np.interp(HLid, [HLid_init, HLid_final], [CD_init, CD_final])
+            )
 
         if "LG_init" in kwargs and "LG_final" in kwargs:
             LG_init = utils.checkArgument("LG_init", **kwargs)
@@ -720,7 +714,9 @@ class BADA4(Airplane, Bada):
         """Computes the Rate of Climb or Descent (ROCD) [m/s]."""
         theta = atm.theta(h=h, deltaTemp=deltaTemp)
         temp = theta * const.temp_0
-        return ((temp - deltaTemp) / temp) * (T - D) * v * ESF / (mass * const.g)
+        return (
+            ((temp - deltaTemp) / temp) * (T - D) * v * ESF / (mass * const.g)
+        )
 
     def controlLawThrust(self, ROCD, D, v, mass, ESF, h, deltaTemp):
         """Computes the required thrust based on the TEM control law [N]."""
@@ -728,11 +724,12 @@ class BADA4(Airplane, Bada):
         temp = theta * const.temp_0
 
         if ROCD == 0.0 or ESF == 0.0:
-            return (temp / (temp - deltaTemp)) * (ROCD * mass * const.g) / v + D
-        return (
-            (temp / (temp - deltaTemp)) * (ROCD * mass * const.g) / (ESF * v)
-            + D
-        )
+            return (temp / (temp - deltaTemp)) * (
+                ROCD * mass * const.g
+            ) / v + D
+        return (temp / (temp - deltaTemp)) * (ROCD * mass * const.g) / (
+            ESF * v
+        ) + D
 
     def propEfficiency(self, Wp, sigma, tas):
         """Computes propeller efficiency using momentum theory [-]."""

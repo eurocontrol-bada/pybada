@@ -29,7 +29,9 @@ from .rocd import (
 )
 
 
-def _slope_to_rocd_isu(AC, slope_deg: float, tas_ms: float, temp_const: float) -> float:
+def _slope_to_rocd_isu(
+    AC, slope_deg: float, tas_ms: float, temp_const: float
+) -> float:
     """Convert target flight-path slope [deg] to target ROCD [m/s]."""
     slope_rad = conv.deg2rad(slope_deg)
     trig = tan(slope_rad) if AC.BADAFamily.BADAE else sin(slope_rad)
@@ -66,7 +68,8 @@ def constantSpeedSlope(
     mass_const = calculationType == "POINT"
     soc_init = kwargs.get("SOC_init", 100) if AC.BADAFamily.BADAE else None
     hp_step = kwargs.get(
-        "Hp_step", 500 if (AC.BADAFamily.BADAH or AC.BADAFamily.BADAE) else 1000
+        "Hp_step",
+        500 if (AC.BADAFamily.BADAH or AC.BADAFamily.BADAE) else 1000,
     )
     rocd_min = default_rocd_min(AC, kwargs)
     m_iter = kwargs.get("m_iter", 5)

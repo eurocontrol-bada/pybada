@@ -44,11 +44,7 @@ class BADAH(Helicopter, Bada):
         """
         v_tip = self.AC.MR_Speed * self.AC.MR_radius
         return (mass * const.g) / (
-            rho
-            * pi
-            * (self.AC.MR_radius**2)
-            * (v_tip**2)
-            * cos(radians(phi))
+            rho * pi * (self.AC.MR_radius**2) * (v_tip**2) * cos(radians(phi))
         )
 
     def CPreq(self, mu, CT):

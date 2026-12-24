@@ -196,9 +196,7 @@ class FlightTrajectory:
         flightTrajectory = pd.DataFrame(padded)
 
         has_nested_lists = any(
-            isinstance(v, list)
-            for col in padded.values()
-            for v in col
+            isinstance(v, list) for col in padded.values() for v in col
         )
         if has_nested_lists:
             return flightTrajectory.explode(list(padded.keys()))

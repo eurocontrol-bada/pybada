@@ -344,11 +344,16 @@ def crossOver(cas, Mach):
     """Calculates the cross-over altitude [m] where CAS and Mach intersect."""
     if _is_scalar(cas) and _is_scalar(Mach):
         p_trans = const.p_0 * (
-            ((1.0 + _GAMMA_M1_HALF * ((cas / const.a_0) ** 2)) ** _INV_AMU - 1.0)
+            (
+                (1.0 + _GAMMA_M1_HALF * ((cas / const.a_0) ** 2)) ** _INV_AMU
+                - 1.0
+            )
             / ((1.0 + _GAMMA_M1_HALF * (Mach * Mach)) ** _INV_AMU - 1.0)
         )
         if p_trans < const.p_11:
-            return float(const.h_11 - _P_ALT_STRATO * log(p_trans / const.p_11))
+            return float(
+                const.h_11 - _P_ALT_STRATO * log(p_trans / const.p_11)
+            )
         theta_trans = (p_trans / const.p_0) ** _P_ALT_EXP
         return float((const.temp_0 / -const.temp_h) * (theta_trans - 1.0))
 

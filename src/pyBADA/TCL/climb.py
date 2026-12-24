@@ -136,7 +136,14 @@ def apcClimbCasMach(
         match takeOffProcedure:
             case TakeOffProcedureBADA():
                 if AC.engineType == "JET":
-                    procedureAltitudeList = [1500, 3000, 4000, 5000, 6000, 10000]
+                    procedureAltitudeList = [
+                        1500,
+                        3000,
+                        4000,
+                        5000,
+                        6000,
+                        10000,
+                    ]
                 elif AC.engineType in ("TURBOPROP", "PISTON", "ELECTRIC"):
                     procedureAltitudeList = [500, 1000, 1500, 10000]
                 else:

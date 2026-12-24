@@ -174,7 +174,12 @@ class PTD(BADAH):
                 h=H_m, deltaTemp=deltaTemp
             )
 
-            kwargs = {"phase": phase, "h": H_m, "deltaTemp": deltaTemp, "mass": mass}
+            kwargs = {
+                "phase": phase,
+                "h": H_m,
+                "deltaTemp": deltaTemp,
+                "mass": mass,
+            }
             if phase == "Climb":
                 kwargs["rating"] = rating
 
@@ -197,11 +202,7 @@ class PTD(BADAH):
                 temp_const = temp / (temp - deltaTemp)
                 dhdt = ROCD * temp_const
                 if tas == 0:
-                    gamma = (
-                        90
-                        if (phase == "Climb" and ROCD >= 0)
-                        else -90
-                    )
+                    gamma = 90 if (phase == "Climb" and ROCD >= 0) else -90
                 else:
                     ratio = max(-1.0, min(1.0, dhdt / tas))
                     gamma = conv.rad2deg(asin(ratio))

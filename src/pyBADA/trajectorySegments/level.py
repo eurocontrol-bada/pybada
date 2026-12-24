@@ -198,9 +198,7 @@ def constantSpeedLevel(
     else:
         const_hdg_str = ""
 
-    comment = (
-        f"{flightPhase}{level_off_str}{turn_str}_const_{speedType}{const_hdg_str}"
-    )
+    comment = f"{flightPhase}{level_off_str}{turn_str}_const_{speedType}{const_hdg_str}"
     if state.has_gps:
         comment = f"{comment}_{state.heading_to_fly}_Heading"
 
@@ -302,7 +300,9 @@ def constantSpeedLevel(
                     prev_fuel_consumed=buf.FUELCONSUMED[-1]
                     if not AC.BADAFamily.BADAE
                     else 0.0,
-                    prev_fuel=buf.FUEL[-1] if not AC.BADAFamily.BADAE else None,
+                    prev_fuel=buf.FUEL[-1]
+                    if not AC.BADAFamily.BADAE
+                    else None,
                     curr_fuel=info["fuel_i"],
                     prev_soc=buf.SOC[-1] if AC.BADAFamily.BADAE else None,
                     prev_socr=buf.SOCr[-1] if AC.BADAFamily.BADAE else None,

@@ -209,9 +209,7 @@ class FlightEnvelope(BADA3):
 
         HmaxTO_AGL = conv.ft2m(self._get_gpf("H_max_to", phase="to")) - hRWY
         HmaxIC_AGL = conv.ft2m(self._get_gpf("H_max_ic", phase="ic")) - hRWY
-        HmaxAPP_AGL = (
-            conv.ft2m(self._get_gpf("H_max_app", phase="app")) - hRWY
-        )
+        HmaxAPP_AGL = conv.ft2m(self._get_gpf("H_max_app", phase="app")) - hRWY
         HmaxLD_AGL = conv.ft2m(self._get_gpf("H_max_ld", phase="lnd")) - hRWY
 
         if phase == "Climb" and h_AGL <= HmaxTO_AGL:

@@ -100,7 +100,9 @@ class Parser:
         rho = float(PFM.find("rho").text)
 
         TFA = (
-            float(PFM.find("TFA").text) if PFM.find("TFA") is not None else None
+            float(PFM.find("TFA").text)
+            if PFM.find("TFA") is not None
+            else None
         )
         p_delta = (
             float(PFM.find("p_delta").text)
@@ -270,7 +272,9 @@ class Parser:
         MFL = float(DLM.find("MFL").text)
 
         MTW = (
-            float(DLM.find("MTW").text) if DLM.find("MTW") is not None else None
+            float(DLM.find("MTW").text)
+            if DLM.find("MTW") is not None
+            else None
         )
         MZFW = (
             float(DLM.find("MZFW").text)
@@ -278,30 +282,44 @@ class Parser:
             else None
         )
         MPL = (
-            float(DLM.find("MPL").text) if DLM.find("MPL") is not None else None
+            float(DLM.find("MPL").text)
+            if DLM.find("MPL") is not None
+            else None
         )
         MLW = (
-            float(DLM.find("MLW").text) if DLM.find("MLW") is not None else None
+            float(DLM.find("MLW").text)
+            if DLM.find("MLW") is not None
+            else None
         )
 
         GLM = ALM.find("GLM")
         hmo = float(GLM.find("hmo").text)
         mfa = (
-            float(GLM.find("mfa").text) if GLM.find("mfa") is not None else None
+            float(GLM.find("mfa").text)
+            if GLM.find("mfa") is not None
+            else None
         )
 
         KLM = ALM.find("KLM")
         MMO = (
-            float(KLM.find("mmo").text) if KLM.find("mmo") is not None else None
+            float(KLM.find("mmo").text)
+            if KLM.find("mmo") is not None
+            else None
         )
         MLE = (
-            float(KLM.find("mle").text) if KLM.find("mle") is not None else None
+            float(KLM.find("mle").text)
+            if KLM.find("mle") is not None
+            else None
         )
         VMO = (
-            float(KLM.find("vmo").text) if KLM.find("vmo") is not None else None
+            float(KLM.find("vmo").text)
+            if KLM.find("vmo") is not None
+            else None
         )
         VLE = (
-            float(KLM.find("vle").text) if KLM.find("vle") is not None else None
+            float(KLM.find("vle").text)
+            if KLM.find("vle") is not None
+            else None
         )
 
         dimensions = root.find("Ground").find("Dimensions")

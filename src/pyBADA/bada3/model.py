@@ -295,7 +295,9 @@ class BADA3(Airplane, Bada):
         mMin = self.AC.mass["minimum"]
 
         ep = 1e-6
-        if (h + ep) < 0.8 * hMax and self.AC.engineType in _CRED_PARAM_BY_ENGINE:
+        if (
+            h + ep
+        ) < 0.8 * hMax and self.AC.engineType in _CRED_PARAM_BY_ENGINE:
             param_name, eng = _CRED_PARAM_BY_ENGINE[self.AC.engineType]
             CRed = self._get_gpf(param_name, engine=eng, phase="cl")
         else:
