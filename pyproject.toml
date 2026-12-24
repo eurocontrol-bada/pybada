@@ -30,7 +30,7 @@ license = { text = "EUPL-1.2" }
 # linter, formatter, to build the docs, ..
 [project.optional-dependencies]
 dev = [
-  "sphinx-rtd-theme==3.1.0",
+  "sphinx-rtd-theme==3.1.1",
   "Sphinx>=9.1.0",
   "pre-commit==4.6.0",
   "sphinx-gallery==0.21.0",
