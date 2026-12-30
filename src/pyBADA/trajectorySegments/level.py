@@ -459,8 +459,16 @@ def constantSpeedLevel(
                             Lat=buf.LAT[-1],
                             Lon=buf.LON[-1],
                             initialHeading={
-                                "magnetic": buf.HDGMagnetic[-1],
-                                "true": buf.HDGTrue[-1],
+                                "magnetic": (
+                                    buf.HDGMagnetic[-1]
+                                    if state.heading_to_fly == "MAGNETIC"
+                                    else None
+                                ),
+                                "true": (
+                                    buf.HDGTrue[-1]
+                                    if state.heading_to_fly == "TRUE"
+                                    else None
+                                ),
                                 "constantHeading": state.constant_heading,
                             },
                             turnMetrics=turnMetrics,
