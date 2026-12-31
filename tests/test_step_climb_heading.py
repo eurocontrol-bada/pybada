@@ -16,7 +16,7 @@ def _load_dummy_bada3_aircraft() -> BadaAircraft:
     return BadaAircraft(
         badaFamily="BADA3",
         badaVersion="DUMMY",
-        acName=ac_names[0],
+        acName="J2M",
         filePath=version_path,
     )
 
@@ -39,7 +39,7 @@ def test_constant_speed_level_step_climb_with_gps_heading(
         lengthType="DISTANCE",
         length=200.0,
         speedType="M",
-        v=0.78,
+        v=0.74,
         Hp_init=28000.0,
         m_init=ac.MREF,
         deltaTemp=0.0,
